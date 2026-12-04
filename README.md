@@ -27,3 +27,10 @@ My journey of learning browser automation using Python and Selenium WebDriver.
 
 ## Practice Website
 https://www.saucedemo.com/
+
+- Implicit and Explicit Waits
+- WebDriverWait and Expected Conditions
+- Presence, Visibility and Clickability
+- TimeoutException handling
+- try, except and finally
+- Login automation using explicit waits

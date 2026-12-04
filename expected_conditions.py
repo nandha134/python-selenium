@@ -17,7 +17,6 @@ try:
 except TimeoutException:
     print("username field not found")
 
-try
 password =WebDriverWait(driver,10).until(
     EC.visibility_of_element_located((By.ID,"password")))
 password.send_keys("secret_sauce")
