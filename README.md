@@ -42,3 +42,13 @@ Day 11 Completed:
 - Integrated Selenium with Pytest
 - Automated positive and negative login tests
 - Practised Pytest commands
+
+
+Day 12 Completed:
+- Pytest fixtures
+- Fixture injection
+- Setup and teardown using yield
+- Browser fixture
+- Fixture scopes
+- Parametrized testing
+- Data-driven login automation
