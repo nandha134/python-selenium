@@ -34,3 +34,11 @@ https://www.saucedemo.com/
 - TimeoutException handling
 - try, except and finally
 - Login automation using explicit waits
+
+Day 11 Completed:
+- Installed Pytest
+- Created and executed test functions
+- Learned assertions
+- Integrated Selenium with Pytest
+- Automated positive and negative login tests
+- Practised Pytest commands
