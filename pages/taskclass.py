@@ -5,9 +5,9 @@ class Log():
 
     def __init__(self,driver):
         self.driver = driver
-        self.USERNAME = (By.ID,"user-name")
-        self.PASSWORD = (By.ID,"password")
-        self.LOGIN_CLICK= (By.ID,"login-button")
+        self.USERNAME    = (By.ID,"user-name")
+        self.PASSWORD    = (By.ID,"password")
+        self.LOGIN_CLICK = (By.ID,"login-button")
 
     def user_name(self,username):
         self.driver.find_element(*self.USERNAME).send_keys(username)
@@ -19,12 +19,16 @@ class Log():
         self.driver.find_element(*self.LOGIN_CLICK).click()
 
     def error_msg(self):
-        err = WebDriverWait(self.driver,10).until(
+        locked = WebDriverWait(self.driver,10).until(
             EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-test='error']"))
         )
-        assert err.text in "error"
+        return locked.text
          
-
+    def get_heading(self):
+        heading = WebDriverWait(self.driver,10).until(
+            EC.visibility_of_element_located((By.XPATH,'//*[@id="header_container"]/div[2]/span'))
+        )
+        return heading.text
     def login(self,username,password):
         self.user_name(username)
         self.pass_word(password)
