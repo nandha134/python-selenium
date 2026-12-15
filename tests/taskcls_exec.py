@@ -1,6 +1,7 @@
 from pages.taskclass import Log
-
+from pages.product_page import ProductPage
 def test_login(browser):
+
     login_page = Log(browser)
 
     login_page.login("standard_user","secret_sauce")
@@ -19,3 +20,12 @@ def test_wrong_password(browser):
     login_page.login("standard_user","wrong_password")
     locked = login_page.error_msg()
     assert "do not match" in locked.lower()
+
+def test_products(browser):
+    
+    login_page = Log(browser)
+
+    login_page.login("standard_user","secret_sauce")
+    cart = ProductPage(browser)
+    badge_number = cart.addingcart()
+    assert badge_number == "1"
