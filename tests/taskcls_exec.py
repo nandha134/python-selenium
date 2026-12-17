@@ -117,6 +117,7 @@ def test_checkout_page(browser):
     co_page.continue_checkout()
     verifyin_checkout = co_page.verify_checkout()
     assert "Overview" in verifyin_checkout
+    print("CURRENT URL:", browser.current_url)
 
 def test_finish_checkout(browser):
     login_page = Log(browser)

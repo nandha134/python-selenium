@@ -55,3 +55,7 @@ class CheckoutPage():
         self.enter_first_name(firstname)
         self.enter_last_name(lastname)
         self.enter_postal_code(postalcode)
+    def get_checkout_error(self):
+        return self.driver.find_element(
+        By.CSS_SELECTOR, '[data-test="error"]'
+    ).text

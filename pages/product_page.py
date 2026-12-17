@@ -50,24 +50,31 @@ class ProductPage():
         )
         return product_in_cart.text
     def remove_backpack(self):
-        remove_product = WebDriverWait(self.driver,10).until(
+        remove_product = WebDriverWait(self.driver, 10).until(
             EC.element_to_be_clickable(self.REMOVE_PRODUCT)
         )
         remove_product.click()
-        removed = WebDriverWait(self.driver,10).until(
-            EC.invisibility_of_element_located((By.ID,"remove-sauce-labs-backpack"))
-        )
-        return removed
 
+        WebDriverWait(self.driver, 10).until(
+            EC.invisibility_of_element_located(self.REMOVE_PRODUCT)
+        )
+
+        return True
     def checkout(self):
-        check = WebDriverWait(self.driver,10).until(
+        check = WebDriverWait(self.driver, 10).until(
             EC.element_to_be_clickable(self.CHECKOUT_BUTTON)
-        
         )
         check.click()
-        head = WebDriverWait(self.driver,10).until(
-            EC.visibility_of_element_located(self.HEADING_OF_CHECKOUT)
-        )
-        return head.text
 
-    
+        WebDriverWait(self.driver, 10).until(
+            EC.text_to_be_present_in_element(
+                self.HEADING_OF_CHECKOUT,
+                "Checkout: Your Information"
+            )
+        )
+
+        return self.driver.find_element(
+            *self.HEADING_OF_CHECKOUT
+        ).text
+
+        
