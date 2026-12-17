@@ -29,6 +29,9 @@ class Log():
             EC.visibility_of_element_located((By.XPATH,'//*[@id="header_container"]/div[2]/span'))
         )
         return heading.text
+    def get_error(self):
+        error = self.driver.find_element(By.CSS_SELECTOR, '[data-test="error"]')
+        return error.text   
     def login(self,username,password):
         self.user_name(username)
         self.pass_word(password)

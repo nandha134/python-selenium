@@ -59,3 +59,8 @@ https://www.saucedemo.com/
 - reusing code 
 - element locating types
 
+
+
+
+- parameterization
+- logging in with 3 type of users

@@ -1,6 +1,23 @@
+import pytest
+
 from pages.taskclass import Log
 from pages.product_page import ProductPage
 from pages.checkout_page import CheckoutPage
+from selenium.webdriver.common.by import By
+@pytest.mark.parametrize("username,password,expected",[("standard_user","secret_sauce","Products"),
+                                                  ("locked_out_user","secret_sauce","locked out"),
+                                                  ("standard_user","wrong_password", "do not match")])
+
+
+def test_case(browser,username,password,expected):
+    login_page = Log(browser)
+    login_page.login(username,password)
+    if username == "standard_user" and password == "secret_sauce":
+        result = browser.find_element(By.CLASS_NAME, "title").text
+    else:
+        result = login_page.get_error()
+
+    assert expected.lower() in result.lower()
 def test_login(browser):
 
     login_page = Log(browser)
