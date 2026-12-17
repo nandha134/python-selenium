@@ -35,7 +35,7 @@ https://www.saucedemo.com/
 - try, except and finally
 - Login automation using explicit waits
 
-Day 11 Completed:
+
 - Installed Pytest
 - Created and executed test functions
 - Learned assertions
@@ -44,7 +44,7 @@ Day 11 Completed:
 - Practised Pytest commands
 
 
-Day 12 Completed:
+
 - Pytest fixtures
 - Fixture injection
 - Setup and teardown using yield
@@ -52,3 +52,10 @@ Day 12 Completed:
 - Fixture scopes
 - Parametrized testing
 - Data-driven login automation
+
+- finsihed pom
+- test suites
+- end to end browser auotmation
+- reusing code 
+- element locating types
+
